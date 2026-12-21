@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="ms">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#111827"><meta name="description" content="JustWay — pembantu AI peribadi">
+  <link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon.svg" type="image/svg+xml">
+  <title>JustWay</title>
+  <style>
+    *{box-sizing:border-box}body{margin:0;min-height:100vh;background:#0b1220;color:#eef2ff;font:16px system-ui,sans-serif;display:grid;place-items:center;padding:24px}.card{width:min(100%,440px);padding:28px;border:1px solid #293449;border-radius:24px;background:#111b2d;box-shadow:0 20px 60px #0005}h1{font-size:32px;margin:0 0 8px;letter-spacing:-1px}.muted{color:#aab6ca;line-height:1.6}.btn{display:block;text-align:center;margin-top:22px;padding:14px;border-radius:14px;background:#e5e7eb;color:#111827;text-decoration:none;font-weight:700}.small{font-size:12px;color:#8492a8;margin-top:18px}
+  </style>
+</head>
+<body><main class="card"><h1>JustWay</h1><p class="muted">Pembantu AI peribadi yang ringkas. Tekan butang di bawah untuk membuka ruang chat LibreChat anda.</p><a class="btn" id="open" href="#">Buka JustWay AI</a><p class="small">PWA ini ialah pintasan ke pelayan LibreChat anda. Ia tidak menyimpan chat secara berasingan.</p></main>
+<script>
+  // Replace this URL after deploying LibreChat, or set it through your own build process.
+  const url = new URLSearchParams(location.search).get('url') || 'https://YOUR-LIBRECHAT-URL.onrender.com';
+  const link=document.getElementById('open'); link.href=url;
+  if('serviceWorker' in navigator) navigator.serviceWorker.register('./sw.js').catch(()=>{});
+</script></body></html>
