@@ -1,0 +1,15 @@
+# LibreChat custom configuration. Keep API keys in environment variables.
+version: 1.3.19
+cache: true
+endpoints:
+  custom:
+    - name: "Groq"
+      apiKey: "${GROQ_API_KEY}"
+      baseURL: "https://api.groq.com/openai/v1/"
+      models:
+        default:
+          - "llama-3.3-70b-versatile"
+        fetch: false
+      titleConvo: true
+      titleModel: "llama-3.3-70b-versatile"
+      modelDisplayLabel: "Groq"
